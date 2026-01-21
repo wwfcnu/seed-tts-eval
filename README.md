@@ -33,3 +33,37 @@ bash cal_wer.sh {the path of the meta file} {the directory of synthesized audio}
 # SIM
 bash cal_sim.sh {the path of the meta file} {the directory of synthesized audio} {path/wavlm_large_finetune.pth}
 ```
+
+## Web Service Interface
+
+我们还提供了一个便捷的Web界面，方便用户通过浏览器上传自己的数据并运行评估，无需命令行操作。
+
+### 功能特性
+
+- Web界面操作简单直观
+- 支持上传ZIP/TAR压缩包或单独的元数据文件
+- 可选择运行WER评估、SIM评估或两者都运行
+- 支持中文和英文评估
+- 实时显示评估结果和关键指标
+
+### 启动服务
+
+```bash
+python app.py
+```
+
+服务将在 http://localhost:5000 上运行
+
+### 使用方法
+
+1. 访问Web界面
+2. 上传包含音频和元数据的压缩包或文件
+3. 选择语言（中文/英文）
+4. 选择要运行的评估指标（WER/SIM）
+5. 点击"开始评估"等待结果
+
+### 技术架构
+
+- 前端：HTML/CSS/JavaScript (Flask模板)
+- 后端：Python Flask服务器
+- 评估引擎：基于现有的cal_wer.sh和cal_sim.sh脚本

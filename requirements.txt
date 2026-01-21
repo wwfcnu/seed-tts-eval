@@ -4,3 +4,4 @@ modelscope
 librosa
 torch
 torchaudio
+flask
